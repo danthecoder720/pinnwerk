@@ -225,3 +225,11 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; text-al
 .legal a { color: var(--accent); }
 .back { display: inline-block; margin-bottom: 20px; color: var(--muted); text-decoration: none; font-weight: 500; }
 .back:hover { color: var(--ink); }
+
+/* Werbevideo */
+.film { padding-block: 40px 24px; }
+.film .section-head { margin-inline: auto; text-align: center; justify-items: center; }
+.player { margin: 0 auto; max-width: 1040px; border-radius: 18px; overflow: hidden; background: #0f1116; box-shadow: var(--shadow); }
+.player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+section[id] { scroll-margin-top: 72px; }
