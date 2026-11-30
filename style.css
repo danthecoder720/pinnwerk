@@ -91,6 +91,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn svg { width: 20px; height: 20px; }
 .btn.small { padding: 10px 16px; font-size: 14px; }
 .btn[aria-busy="true"] { opacity: .75; pointer-events: none; }
+.btn.alt { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line), 0 6px 18px -12px rgb(29 31 36 / .35); }
+.btn.alt:hover { box-shadow: inset 0 0 0 1.5px var(--accent), 0 12px 24px -14px rgb(29 31 36 / .4); }
 .meta { color: var(--muted); font-size: 14px; }
 
 /* Hero */
@@ -176,7 +178,7 @@ section { padding-block: 72px; }
 /* Download */
 .download { text-align: center; }
 .download .card {
-  max-width: 720px; margin: 0 auto; padding: clamp(32px, 6vw, 56px) clamp(20px, 5vw, 48px); border-radius: 22px;
+  max-width: 880px; margin: 0 auto; padding: clamp(32px, 6vw, 56px) clamp(20px, 5vw, 48px); border-radius: 22px;
   background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; gap: 20px; justify-items: center;
 }
 .download .icon { width: 96px; height: 96px; filter: drop-shadow(0 10px 18px rgb(29 31 36 / .25)); }
@@ -184,6 +186,12 @@ section { padding-block: 72px; }
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .facts li { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: var(--ground); border: 1px solid var(--line); }
 .hint { font-size: 14px; color: var(--muted); max-width: 34em; }
+.platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; width: 100%; }
+.platform { display: grid; gap: 14px; justify-items: center; align-content: start; padding: 24px 18px; border-radius: 16px; background: var(--ground); border: 1px solid var(--line); }
+.platform h3 { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.platform .facts li { background: var(--paper); }
+.badge { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; background: var(--sand); color: var(--ink); }
+.hint code { font-family: var(--font-mono); font-size: .92em; }
 #dl-status { min-height: 1.4em; font-size: 14px; color: var(--muted); }
 footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; text-align: center; }
 
