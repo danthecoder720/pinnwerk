@@ -169,6 +169,18 @@ section { padding-block: 72px; }
   .feature:nth-of-type(even) .copy { order: 0; }
 }
 
+/* Noch mehr: kleine Kacheln */
+.more-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.more-grid li {
+  padding: 22px 22px 20px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line);
+  display: grid; gap: 8px; align-content: start; border-top: 6px solid var(--chip, var(--sky));
+}
+.more-grid h3 { font-size: 20px; font-weight: 700; }
+.more-grid p { color: var(--muted); font-size: 15px; }
+.more-grid .keys { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; }
+.more-grid code { font-family: var(--font-mono); font-size: .9em; }
+.keys-note { margin-top: 20px; }
+
 /* Leiste mit Tastenkürzeln */
 .keys-band { background: var(--paper); border-block: 1px solid var(--line); }
 .keys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 28px; }
