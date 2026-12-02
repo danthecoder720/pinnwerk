@@ -33,7 +33,7 @@
         <h1>Alles, was du denkst, auf <span class="stroke">einer Fläche<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 50 6, 90 26, 140 16 S 230 8, 296 14"/></svg></span>.</h1>
         <p class="lead">Notizen, Bilder, Links, Musik, Aufgaben und Skizzen frei anordnen, zoomen und verbinden. Lokal auf deinem Computer, ohne Konto.</p>
         <div class="cta">
-          <a class="btn dl" href="Pinnwerk.zip" download data-file="Pinnwerk.zip">
+          <a class="btn dl" href="https://github.com/danthecoder720/pinnwerk/releases/download/mac-v0.1.0/Pinnwerk-Mac.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
             Für macOS laden
           </a>
@@ -283,7 +283,7 @@
               <li>Apple-Chip</li>
               <li>4,1 MB</li>
             </ul>
-            <a class="btn dl" href="Pinnwerk.zip" download data-file="Pinnwerk.zip">
+            <a class="btn dl" href="https://github.com/danthecoder720/pinnwerk/releases/download/mac-v0.1.0/Pinnwerk-Mac.zip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
               Für macOS laden
             </a>
@@ -305,7 +305,6 @@
           </div>
         </div>
         <p class="hint">Ohne Konto, ohne Cloud. Deine Boards bleiben auf deinem Computer.</p>
-        <p id="dl-status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -315,36 +314,4 @@
   <div class="wrap">Pinnwerk · Deine Daten bleiben auf deinem Computer. · <a href="datenschutz.html">Datenschutz</a></div>
 </footer>
 
-<script>
-// Laden: Auf einer normalen Webseite lädt der Link die ZIP-Datei selbst.
-// In der Claude-Ansicht sind solche Links gesperrt; dort gibt die Seite die Datei
-// über die Download-Funktion der Ansicht weiter.
-(function () {
-  const status = document.getElementById("dl-status");
-  const links = document.querySelectorAll(".dl[data-file]");
-  const inViewer = typeof window.claude?.use === "function";
-  if (!inViewer) return;
-  const ready = window.claude.use("downloads");
-  links.forEach(link => link.addEventListener("click", async event => {
-    event.preventDefault();
-    const downloads = await ready;
-    if (!downloads) { status.textContent = "Laden geht in dieser Ansicht nicht. Öffne die Seite im Browser."; return; }
-    links.forEach(l => l.setAttribute("aria-busy", "true"));
-    status.textContent = "Wird vorbereitet …";
-    try {
-      const response = await fetch("Pinnwerk.zip");
-      if (!response.ok) throw { code: "unavailable" };
-      await downloads.save({ filename: "Pinnwerk.zip", data: await response.blob() });
-      status.textContent = "Pinnwerk.zip wird geladen.";
-    } catch (error) {
-      const code = error && error.code;
-      status.textContent = code === "declined" ? "Laden abgebrochen."
-        : code === "rate_limited" ? "Einen Moment, dann noch einmal versuchen."
-        : "Laden geht in dieser Ansicht gerade nicht. Öffne die Seite im Browser.";
-    } finally {
-      links.forEach(l => l.removeAttribute("aria-busy"));
-    }
-  }));
-})();
-</script>
 </html>
